@@ -1,0 +1,4 @@
+interface:
+  display_name: "NFL Start/Sit"
+  short_description: "Compare weekly NFL fantasy point ranges"
+  default_prompt: "Use $nfl-start-sit to compare my flex options and cite the underlying weekly forecasts."

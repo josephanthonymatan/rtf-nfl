@@ -1,0 +1,20 @@
+{
+  "name": "rtf-nfl",
+  "version": "1.0.0",
+  "description": "Compare weekly NFL fantasy scoring ranges and probabilities for start/sit and flex decisions.",
+  "author": {
+    "name": "RTF Sports",
+    "url": "https://github.com/josephanthonymatan"
+  },
+  "homepage": "https://rtf-stats.vercel.app/nfl/agents",
+  "privacyPolicyUrl": "https://rtf-stats.vercel.app/nfl/privacy",
+  "repository": "https://github.com/josephanthonymatan/rtf-nfl",
+  "license": "MIT",
+  "keywords": ["football", "nfl", "fantasy-football", "start-sit", "projections"],
+  "mcpServers": {
+    "rtf-nfl": {
+      "type": "http",
+      "url": "https://rtf-stats.vercel.app/mcp"
+    }
+  }
+}

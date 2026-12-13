@@ -1,0 +1,16 @@
+{
+  "name": "rtf-sports",
+  "owner": {
+    "name": "RTF Sports"
+  },
+  "plugins": [
+    {
+      "name": "rtf-nfl",
+      "source": "./",
+      "description": "Weekly NFL fantasy projections, scoring probabilities and availability for start/sit questions."
+    }
+  ],
+  "metadata": {
+    "description": "RTF Sports fantasy football comparisons for weekly lineup decisions."
+  }
+}
