@@ -10,6 +10,19 @@ Ask an agent to compare up to six NFL players in a single request. Get a weekly 
 
 [Read this comparison](https://rtf-stats.vercel.app/nfl/compare?season=2026&week=14&players=George+Kittle,AJ+Barner&scoring=ppr&over=20) or [get the JSON](https://rtf-stats.vercel.app/api/nfl/v1/compare?season=2026&week=14&players=George+Kittle,AJ+Barner&scoring=ppr&over=20).
 
+## Find a weekly table
+
+These links show the latest published regular-season week. Check the dates before using a projection. A missing current release returns an error when you ask the API for this week.
+
+| Position | Full PPR | Half PPR | Standard |
+|---|---|---|---|
+| Quarterbacks | [PPR](https://rtf-stats.vercel.app/api/nfl/v1/week.md?position=QB&scoring=ppr&week=latest) | [Half PPR](https://rtf-stats.vercel.app/api/nfl/v1/week.md?position=QB&scoring=half&week=latest) | [Standard](https://rtf-stats.vercel.app/api/nfl/v1/week.md?position=QB&scoring=standard&week=latest) |
+| Running backs | [PPR](https://rtf-stats.vercel.app/api/nfl/v1/week.md?position=RB&scoring=ppr&week=latest) | [Half PPR](https://rtf-stats.vercel.app/api/nfl/v1/week.md?position=RB&scoring=half&week=latest) | [Standard](https://rtf-stats.vercel.app/api/nfl/v1/week.md?position=RB&scoring=standard&week=latest) |
+| Wide receivers | [PPR](https://rtf-stats.vercel.app/api/nfl/v1/week.md?position=WR&scoring=ppr&week=latest) | [Half PPR](https://rtf-stats.vercel.app/api/nfl/v1/week.md?position=WR&scoring=half&week=latest) | [Standard](https://rtf-stats.vercel.app/api/nfl/v1/week.md?position=WR&scoring=standard&week=latest) |
+| Tight ends | [PPR](https://rtf-stats.vercel.app/api/nfl/v1/week.md?position=TE&scoring=ppr&week=latest) | [Half PPR](https://rtf-stats.vercel.app/api/nfl/v1/week.md?position=TE&scoring=half&week=latest) | [Standard](https://rtf-stats.vercel.app/api/nfl/v1/week.md?position=TE&scoring=standard&week=latest) |
+
+[Download the weekly CSV](https://rtf-stats.vercel.app/api/nfl/v1/week.csv?week=latest) | [Agent index](https://rtf-stats.vercel.app/llms.txt) | [Portable plugin ZIP](https://rtf-stats.vercel.app/rtf-nfl.zip) | [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/app.vercel.rtf-stats%2Frtf-nfl/versions/latest)
+
 ## Choose a setup
 
 **Agent skill.** Install [nfl-start-sit](skills/nfl-start-sit/SKILL.md) in your project using the skills CLI.
@@ -45,7 +58,7 @@ curl -fsSG https://rtf-stats.vercel.app/api/nfl/v1/compare \
 
 ## Read a response
 
-- Specify `ppr`, `half-ppr` or `standard`. Without scoring, the comparison includes all three. Passing touchdowns score four points.
+- Specify `ppr`, `half-ppr` or `standard`. Without scoring, the comparison includes all three. Passing touchdowns score four points by default. Use `pass_td=6` for six. For a tight end premium, pass the total points per TE catch as `te_ppr` (0 to 3 in 0.25 steps).
 - `p_over` excludes ties. `p_at_least` counts them. Values are between 0 and 1. A single player's distribution cannot give team win odds.
 - Check `archive`, `exclude_from_starts`, scheduled kickoff and the injury timestamp. Forecasts assume activity. Confirm inactives before a game. A missing score is not a zero.
 - Use `source_url` to cite the exact edition. Follow `evidence_url` for game-level outcomes. When a name is ambiguous, use the candidate list and retry all players together.

@@ -3,7 +3,7 @@
   "name": "app.vercel.rtf-stats/rtf-nfl",
   "title": "RTF Sports",
   "description": "NFL fantasy start/sit comparisons with weekly scoring ranges, probabilities and availability.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://rtf-stats.vercel.app/nfl/agents",
   "repository": {
     "url": "https://github.com/josephanthonymatan/rtf-nfl",
